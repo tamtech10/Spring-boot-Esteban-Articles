@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Article</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<h1 th:if="${article.id == null}">Créer un nouvel article</h1>
+<h1 th:if="${article.id != null}">Modifier l'article</h1>
+
+<!--***Nacin za modifikaciju artikla-->
+    <form th:object="${article}" th:action="${article.id == null ? '/nouveau' : '/' + article.id + '/modifier'}" method="post">
+        <label>Titre :</label>
+        <input type="text" th:field="*{titre}" required /><br/>
+
+        <label>Auteur :</label>
+        <input type="text" th:field="*{auteur}" required /><br/>
+
+        <label>Contenu :</label>
+        <textarea th:field="*{contenu}" required></textarea><br/>
+
+        <button type="submit">Envoyer</button>
+    </form>
+
+
+<!--***Formuler za popunjavanje-->
+<!--<form th:action="@{/nouveau}" th:object="${article}" method="post";>-->
+<!--&lt;!&ndash;    <label for="id">ID:</label>&ndash;&gt;-->
+<!--&lt;!&ndash;    <input type="number" th:field="*{id}" id="id">&ndash;&gt;-->
+
+<!--    <label for="titre">Titre:</label>-->
+<!--    <input type="text" th:field="*{titre}" id="titre">-->
+
+<!--    <label for="auteur">Auteur:</label>-->
+<!--    <input type="text" th:field="*{auteur}" id="auteur">-->
+
+<!--    <label for="contenu">Contenu:</label>-->
+<!--    <input type="text" th:field="*{contenu}" id="contenu">-->
+
+
+<!--    <button type="submit">Enregistrer</button>-->
+<!--    <a href="/"><button type="button">Annuler</button></a>-->
+<!--</form>-->
+
+<!--***Drugi nacin za modifier-->
+<!--<form th:if="${article.id} != null" th:action="${'/' + article.id + '/modifier'}" th:object="${article}" method="post">-->
+<!--    <label>Titre :</label>-->
+<!--    <input type="text" th:field="*{titre}" /><br/>-->
+
+<!--    <label>Auteur :</label>-->
+<!--    <input type="text" th:field="*{auteur}"  /><br/>-->
+
+<!--    <label>Contenu :</label>-->
+<!--    <textarea th:field="*{contenu}" ></textarea><br/>-->
+
+<!--    <button type="submit">Enregistrer</button>-->
+<!--    <a href="/"><button type="button">Annuler</button></a>-->
+<!--</form>-->
+</body>
+</html>

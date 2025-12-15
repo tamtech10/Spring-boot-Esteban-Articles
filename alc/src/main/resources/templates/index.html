@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon blog</title>
+<!--    a ovako povezujemo sa css-->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>* Bienvenue sur mon blog *</h1>
+
+<a href="/nouveau"><button>Créer un nouvel article</button></a>
+
+<div style="margin: 20px 0;">
+    <form method="get" th:action="@{/recherche}" >
+        <input type="text" name="auteur" placeholder="Rechercher par auteur">
+        <button type="submit" >Rechercher</button>
+        <a href="/"><button type="button">Réinitialiser</button></a>
+    </form>
+</div>
+
+<table th:if="${!articles.isEmpty()}">
+    <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th>Date de création</th>
+        <th>Actions</th>
+    </tr>
+<tr th:each="article: ${articles}">
+
+    <td><a  th:href="@{/{id}(id=${article.id})}"
+        th:text="${article.titre}">
+    </a></td>
+
+    <td th:text="${article.auteur}"></td>
+
+    <td th:text="${article.creationDateTime}"></td>
+
+    <td>
+        <a th:href="@{/{id}/modifier(id=${article.id})}">
+            <button>Modifier</button>
+        </a>
+
+        <a th:href="@{/{id}/supprimer(id=${article.id})}">
+            <button>Supprimer</button>
+        </a>
+    </td>
+ </tr>
+</table>
+<p th:if="${articles.isEmpty()}">Aucun article pour le moment.</p>
+</body>
+</html>

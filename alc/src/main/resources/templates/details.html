@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<h1 th:text="${article.titre}"></h1>
+<p><strong>Auteur :</strong> <span th:text="${article.auteur}"></span></p>
+<p><strong>Contenu :</strong> <span th:text="${article.contenu}"></span></p>
+
+<div>
+    <a th:href="@{/{id}/modifier(id=${article.id})}">
+        <button>Modifier</button>
+    </a>
+
+    <a th:href="@{/{id}/supprimer(id=${article.id})}">
+        <button>Supprimer</button>
+    </a>
+
+    <a th:href="/"><button type="button">Retour à la list</button></a>
+</div>
+
+</body>
+</html>
