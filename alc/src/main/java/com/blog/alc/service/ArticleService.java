@@ -14,6 +14,11 @@ public class ArticleService {
 
     public ArticleService(ArticleRepository articleRepository) {
         this.articleRepository = articleRepository;
+        createArticle(new Article( "titre1", "abc", "contenuA"));
+        createArticle(new Article( "titre2", "bbc", "contenuB"));
+        createArticle(new Article("titre3", "cbc", "contenuC"));
+        createArticle(new Article("titre4", "dbc", "contenuD"));
+        createArticle(new Article( "titre5", "ebc", "contenuE"));
     }
 
 //    Lister tous les articles

@@ -28,8 +28,8 @@ public class Article {
     public Article() {
     }
 
-    public Article(Long id, String titre, String auteur, String contenu) {
-        this.id = id;
+
+    public Article( String titre, String auteur, String contenu) {
         this.titre = titre;
         this.auteur = auteur;
         this.contenu = contenu;
